@@ -23,7 +23,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Decode Google Services JSON file
-        run: echo "${{ secrets.FIREBASE_SERVICES_JSON }}  | base64 -d > app/google-services.json"
+        run: echo "${{ secrets.FIREBASE_SERVICES_JSON }}" | base64 -d > app/google-services.json
 
       - name: Run unit tests
         run: ./gradlew clean testDebugUnitTest

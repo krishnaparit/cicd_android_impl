@@ -28,7 +28,7 @@ jobs:
         run: ./gradlew clean testDebugUnitTest
 
       - name: Decode Keystore
-        run: echo "${{ secrets.KEYSTORE_BASE64 }}  | base64 -d > app/keystore_release.jks"
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}"  | base64 -d > app/keystore_release.jks
 
       - name: Build Release APK
         env:
