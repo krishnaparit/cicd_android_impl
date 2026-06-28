@@ -15,7 +15,10 @@ if (localPropertiesFile.exists()) {
 
 // 2. Helper function to fetch keys or fallback to an empty string if missing
 fun getSecret(key: String): String {
-    return localProperties.getProperty(key) ?: "\"\""
+    // 1. Check local.properties (Local dev)
+    // 2. Check System Environment (GitHub Actions)
+    // 3. Fallback to empty string (prevents the literal "" error)
+    return localProperties.getProperty(key) ?: System.getenv(key) ?: ""
 }
 
 android {
