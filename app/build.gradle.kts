@@ -1,11 +1,35 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.google.services)
+}
+
+// 1. Load the local.properties file safely
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(localPropertiesFile.inputStream())
+}
+
+// 2. Helper function to fetch keys or fallback to an empty string if missing
+fun getSecret(key: String): String {
+    return localProperties.getProperty(key) ?: "\"\""
 }
 
 android {
     namespace = "com.kplogics.cicdandroid"
     compileSdk = 37
+
+    signingConfigs {
+        create("release") {
+            storeFile = file("keystore_release.jks")
+            storePassword = getSecret("KEYSTORE_PASSWORD")
+            keyAlias = getSecret("KEY_ALIAS")
+            keyPassword = getSecret("KEY_PASSWORD")
+        }
+    }
 
     defaultConfig {
         applicationId = "com.kplogics.cicdandroid"
@@ -19,6 +43,9 @@ android {
 
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = true
+            isShrinkResources = true
             optimization {
                 enable = false
             }
@@ -45,6 +72,10 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     // Extended Material Icons (gives access to all icon styles/variants)
     implementation(libs.androidx.compose.material.icons.extended)
+
+    // Import the Firebase BoM
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
 
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
