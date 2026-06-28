@@ -6,7 +6,6 @@ plugins {
 android {
     namespace = "com.kplogics.cicdandroid"
     compileSdk = 37
-    }
 
     defaultConfig {
         applicationId = "com.kplogics.cicdandroid"
