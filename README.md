@@ -6,6 +6,12 @@
 
 A professional-grade CI/CD implementation for Android projects. This repository demonstrates a fully automated pipeline that handles testing, building, signing, and distributing Android applications to testers.
 
+## 📲 Try the App
+
+You can join the testing group and download the latest version of the app via Firebase App Distribution:
+
+**[Join the Testers Group](https://appdistribution.firebase.dev/i/aa9ff87b082b055d)**
+
 ## 🌟 Key Features
 
 - **Automated Testing:** Runs Unit Tests on every Pull Request to ensure code quality.
