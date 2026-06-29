@@ -23,6 +23,9 @@ jobs:
       - name: Decode Google Services JSON file
         run: echo "${{ secrets.FIREBASE_SERVICES_JSON }}" | base64 -d > app/google-services.json
 
+      - name: Run Android Lint
+        run: ./gradlew lintDebug
+
       - name: Run unit tests
         run: ./gradlew clean testDebugUnitTest
 

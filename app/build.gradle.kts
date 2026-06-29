@@ -34,12 +34,14 @@ android {
         }
     }
 
+    val gitRunNumber = System.getenv("GITHUB_RUN_NUMBER")
+
     defaultConfig {
         applicationId = "com.kplogics.cicdandroid"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = gitRunNumber?.toInt() ?: 1
+        versionName = "1.0.${gitRunNumber ?: "0"}"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
